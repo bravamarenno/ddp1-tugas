@@ -1,0 +1,8 @@
+# Windows recycle bin folder
+$RECYCLE.BIN/
+# Python bytecode cache
+__pychace__/
+# Python virtual environment
+.venv/
+# VS Code editor folder
+.vscode/
