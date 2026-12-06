@@ -477,29 +477,6 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.html(
-    """
-    <script>
-    if (!window.__smartParkingExpandSidebarOnNav) {
-        window.__smartParkingExpandSidebarOnNav = true;
-        document.addEventListener("click", (event) => {
-            const target = event.target;
-            if (!(target instanceof Element)) return;
-            const option = target.closest(
-                'section[data-testid="stSidebar"][data-collapsed="true"] [data-testid="stRadioOption"]'
-            );
-            if (!option) return;
-            window.setTimeout(() => {
-                const expandButton = document.querySelector('button[aria-label="Expand sidebar"]');
-                if (expandButton) expandButton.click();
-            }, 0);
-        }, true);
-    }
-    </script>
-    """,
-    unsafe_allow_javascript=True,
-)
-
 judul_deskripsi_halaman = {
     "Home": (
         "Home",
