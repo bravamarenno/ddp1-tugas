@@ -28,11 +28,14 @@ class SlotParkir:
         total_biaya = durasi_jam * tarif_per_jam
         return durasi_jam, total_biaya
 
-    def format_durasi_timer(self):
+    def hitung_durasi_detik(self):
         if self.waktu_masuk is None:
-            return "00j 00m 00d"
+            return 0
         waktu_awal = datetime.strptime(self.waktu_masuk, "%Y-%m-%d %H:%M:%S")
-        total_detik = max(0, int((datetime.now() - waktu_awal).total_seconds()))
+        return max(0, int((datetime.now() - waktu_awal).total_seconds()))
+
+    def format_durasi_timer(self):
+        total_detik = self.hitung_durasi_detik()
         jam = total_detik // 3600
         sisa_detik = total_detik % 3600
         menit = sisa_detik // 60

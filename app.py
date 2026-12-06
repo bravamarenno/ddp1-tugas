@@ -740,12 +740,17 @@ def tampilkan_peta_slot(filter_status):
     script_timer = """
     <script>
     function updateTimers() {
-        const now = new Date();
-        document.querySelectorAll('.timer-pill[data-masuk]').forEach(el => {
-            const masukStr = el.getAttribute('data-masuk').replace(' ', 'T');
+        const now = Date.now();
+        document.querySelectorAll('.timer-pill[data-elapsed-seconds]').forEach(el => {
+            if (el.dataset.timerStartedAt === undefined) {
+                el.dataset.timerStartedAt = String(now);
+            }
+            const elapsedAtRender = Number(el.dataset.elapsedSeconds);
+            const elapsedSinceRender = Math.floor(
+                (now - Number(el.dataset.timerStartedAt)) / 1000
+            );
+            const totalDetik = Math.max(0, elapsedAtRender + elapsedSinceRender);
             const tarif = parseInt(el.getAttribute('data-tarif'), 10);
-            const masukDate = new Date(masukStr);
-            const totalDetik = Math.max(0, Math.floor((now - masukDate) / 1000));
 
             const jam = String(Math.floor(totalDetik / 3600)).padStart(2, '0');
             const menit = String(Math.floor((totalDetik % 3600) / 60)).padStart(2, '0');
@@ -794,13 +799,14 @@ def tampilkan_peta_slot(filter_status):
 
                         if terisi:
                             timer_slot = slot.format_durasi_timer()
+                            elapsed_seconds = slot.hitung_durasi_detik()
                             _, biaya_slot = slot.hitung_biaya(zona.tarif_per_jam)
                             biaya_str = f"Rp{biaya_slot:,}".replace(",", ".")
                             ikon_html = (
                                 f'<img src="data:image/png;base64,{img_b64}" class="vehicle-img {kelas_rotasi}">'
                                 if img_b64 else f'<div style="font-size:2rem;">{"🚗" if is_mobil else "🏍️"}</div>'
                             )
-                            body_html = f'<div class="bay-body"><div class="vehicle-area">{ikon_html}</div><div class="plat-badge">{slot.kendaraan}</div><div class="timer-pill" data-masuk="{slot.waktu_masuk}" data-tarif="{zona.tarif_per_jam}">⏱ {timer_slot} • {biaya_str}</div></div>'
+                            body_html = f'<div class="bay-body"><div class="vehicle-area">{ikon_html}</div><div class="plat-badge">{slot.kendaraan}</div><div class="timer-pill" data-elapsed-seconds="{elapsed_seconds}" data-tarif="{zona.tarif_per_jam}">⏱ {timer_slot} • {biaya_str}</div></div>'
                         else:
                             body_html = '<div class="bay-body"><div class="vehicle-area"><span class="empty-mark">P</span></div><div class="empty-text">KOSONG</div><div class="empty-sub">Klik petak untuk isi</div></div>'
 
