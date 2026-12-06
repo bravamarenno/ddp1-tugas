@@ -174,10 +174,10 @@ section[data-testid="stSidebar"][data-collapsed="true"] [data-testid="stRadioOpt
     white-space: nowrap;
     border: 0;
 }
-body:has(section[data-testid="stSidebar"][data-collapsed="true"]) section.main {
+body:has(section[data-testid="stSidebar"][data-collapsed="true"]) main[data-testid="stMain"] {
     box-sizing: border-box;
+    left: 68px !important;
     width: calc(100% - 68px);
-    margin-left: 68px;
 }
 section[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] {
     display: flex;
