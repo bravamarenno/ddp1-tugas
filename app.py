@@ -799,7 +799,12 @@ def tampilkan_peta_slot(filter_status):
 
                         if terisi:
                             timer_slot = slot.format_durasi_timer()
-                            elapsed_seconds = slot.hitung_durasi_detik()
+                            waktu_masuk_dt = datetime.strptime(
+                                slot.waktu_masuk, "%Y-%m-%d %H:%M:%S"
+                            )
+                            elapsed_seconds = max(
+                                0, int((datetime.now() - waktu_masuk_dt).total_seconds())
+                            )
                             _, biaya_slot = slot.hitung_biaya(zona.tarif_per_jam)
                             biaya_str = f"Rp{biaya_slot:,}".replace(",", ".")
                             ikon_html = (
